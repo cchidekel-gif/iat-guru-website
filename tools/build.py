@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # ---- settings filled in from Chuck's accounts ------------------------------
 CONFIG = {
     "ga_id": "",            # Google Analytics measurement ID, e.g. G-XXXXXXX
-    "kit_form_id": "",      # Kit form ID (number in the form's embed code)
+    "kit_form_id": "10402559",      # Kit form ID (number in the form's embed code)
     "web3forms_key": "f7e38527-53cd-4d48-b165-796bacebb99c",    # Web3Forms access key (public by design)
     "site_url": "https://integrationandtest.guru",
 }
