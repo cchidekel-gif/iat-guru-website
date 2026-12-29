@@ -1,0 +1,13 @@
+# Integration & Test Guru website
+
+The public site for integrationandtest.guru, served by GitHub Pages.
+
+## How it's built
+- Edit pages in `src/pages`, blog posts in `src/blog`, and the web versions of the articles in `src/articles`.
+- Run `python3 tools/build.py` from this folder. It writes the finished pages (`index.html`, `about.html`, `blog/`, `articles/` and so on) that GitHub Pages serves.
+- Never edit the generated pages directly: the next build overwrites them.
+- `css/site.css` styles every page. Article pages also load `articles/article-components.css`.
+
+## Rules
+- This repo never holds book text. Only the web versions of published articles live here; the full masters are in the private masters repo.
+- Every web article names the master revision it came from (added in Phase 4 of the plan).

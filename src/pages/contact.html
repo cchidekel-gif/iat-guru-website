@@ -1,0 +1,28 @@
+<!--
+title: Contact | Integration & Test Guru
+description: Contact Integration and Test Guru about consulting, the I&T education series or training.
+out: contact.html
+-->
+<section class="gs-wrap gs-section">
+  <h1 style="font-size:44px;margin-bottom:32px">Contact us</h1>
+  <div class="gs-cols">
+    <form class="gs-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="{{WEB3FORMS_KEY}}">
+      <input type="hidden" name="subject" value="New enquiry from integrationandtest.guru">
+      <input type="hidden" name="from_name" value="Integration and Test Guru website">
+      <input type="checkbox" name="botcheck" class="gs-hidden" tabindex="-1" autocomplete="off">
+      <label for="c-name">Name (first, last)*</label><input id="c-name" name="name" required autocomplete="name">
+      <label for="c-email">Email*</label><input id="c-email" name="email" type="email" required autocomplete="email">
+      <label for="c-phone">Phone*</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel">
+      <label for="c-time">Best time to contact you</label><input id="c-time" name="best_time">
+      <label for="c-msg">How can I help you?</label><textarea id="c-msg" name="message" required></textarea>
+      <button class="gs-btn" type="submit">Send</button>
+    </form>
+    <div>
+      <h3 style="font-family:var(--gs-display);font-size:26px;text-transform:none;letter-spacing:0;color:var(--gs-ink)">Integration and Test Guru</h3>
+      <h3 style="margin-top:24px">Hours</h3>
+      <p>Monday - Friday<br>9:00 - 5:00 Eastern Time</p>
+      <p>Inquiries received outside of these hours will receive a response within the following 2 business days.</p>
+    </div>
+  </div>
+</section>
