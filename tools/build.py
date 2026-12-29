@@ -78,8 +78,8 @@ def head(p, title, desc, out, extra=""):
     return (f'<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">'
             f'<link rel="canonical" href="{canon}">{ga}{FONTS}'
-            f'<link rel="stylesheet" href="{p}css/site.css">{extra}'
-            f'<script src="{p}js/site.js" defer></script></head>')
+            f'<link rel="stylesheet" href="{p}css/site.css?v={ASSET_V}">{extra}'
+            f'<script src="{p}js/site.js?v={ASSET_V}" defer></script></head>')
 
 
 def page(out, title, desc, body, current=None, extra_head=""):
@@ -110,6 +110,9 @@ def read_src(path):
         s = s[m.end():]
     return meta, s
 
+
+import hashlib as _h
+ASSET_V = _h.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'css', 'site.css'), 'rb').read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'js', 'site.js'), 'rb').read()).hexdigest()[:8]
 
 OLD_BLOG_SLUGS = {
     "its-just-software-\u2014-and-other-expensive-assumptions": "its-just-software-and-other-expensive-assumptions",
