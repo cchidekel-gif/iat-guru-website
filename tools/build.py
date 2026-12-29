@@ -201,4 +201,5 @@ if __name__ == "__main__":
     redirect("faq.html", "contact")
     for old, new in OLD_BLOG_SLUGS.items():
         redirect(f"blog/f/{old}.html", f"blog/f/{new}")
+        redirect(f"blog/f/{old}/index.html", f"blog/f/{new}")
     print(f"built {len(posts)} posts")
