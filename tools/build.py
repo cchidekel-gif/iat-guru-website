@@ -111,6 +111,12 @@ def read_src(path):
     return meta, s
 
 
+OLD_BLOG_SLUGS = {
+    "its-just-software-\u2014-and-other-expensive-assumptions": "its-just-software-and-other-expensive-assumptions",
+    "the-inspector-isnt-the-last-line-of-defense-\u2014-your-culture-is": "the-inspector-isnt-the-last-line-of-defense-your-culture-is",
+}
+
+
 def redirect(out, target):
     p = prefix(out)
     url = p + target
@@ -136,7 +142,7 @@ def build_blog():
         img = (f'<img src="{{{{P}}}}images/blog/{m["image"]}" alt="{html.escape(m.get("image_alt", ""))}">'
                if m.get("image") else "")
         body = (f'<article class="gs-section"><div class="gs-narrow gs-prose">'
-                f'<p class="gs-eyebrow">{m["date_text"]}</p><h1>{m["title"]}</h1>{img}{m["body"]}'
+                f'<p class="gs-eyebrow">{m["date_text"]}</p><h1>{html.escape(m["title"], quote=False)}</h1>{img}{m["body"]}'
                 f'<p><a href="{{{{P}}}}blog">&larr; All blog posts</a></p></div></article>')
         page(out, m["title"] + " | Integration & Test Guru", m.get("blurb", ""), body, "blog")
     return posts
@@ -147,8 +153,8 @@ def post_cards(posts, p):
     for m in posts:
         img = f'<img src="{p}images/blog/{m["image"]}" alt="" loading="lazy">' if m.get("image") else ""
         cards.append(f'<a class="gs-post-card" href="{p}blog/f/{m["slug"]}">{img}'
-                     f'<span class="gs-date">{m["date_text"]}</span><span class="gs-title">{m["title"]}</span>'
-                     f'<span class="gs-blurb">{m.get("blurb", "")}</span></a>')
+                     f'<span class="gs-date">{m["date_text"]}</span><span class="gs-title">{html.escape(m["title"], quote=False)}</span>'
+                     f'<span class="gs-blurb">{html.escape(m.get("blurb", ""), quote=False)}</span></a>')
     return '<div class="gs-posts">' + "".join(cards) + "</div>"
 
 
@@ -193,4 +199,6 @@ if __name__ == "__main__":
     build_articles()
     redirect("home.html", "")
     redirect("faq.html", "contact")
+    for old, new in OLD_BLOG_SLUGS.items():
+        redirect(f"blog/f/{old}.html", f"blog/f/{new}")
     print(f"built {len(posts)} posts")

@@ -1,0 +1,17 @@
+<!--
+title: It's Just Software" — And Other Expensive Assumptions
+date: 2026-08-17
+date_text: August 17, 2026
+blurb: At separation, the spacecraft is handed to its flight software. "It's just software, we can change it anytime" is the assumption that gets programs into trouble.
+image:
+-->
+<p>[IMAGE: software lab photo, floated right beside the opening paragraphs]</p>
+<p>Every spacecraft an I&amp;T engineer will ever work on — assembled in the cleanroom, shaken on the vibration table, baked and frozen in thermal-vacuum, carried through anomaly investigation and closure — is handed, at the moment of separation, to its own flight software.</p>
+<p>From that point forward, the software runs everything. It commands the thrusters, sequences the instrument observations, manages the power bus, executes the fault protection logic, and formats the telemetry that tells the ground what's happening. It also acts entirely on its own — autonomously responding to attitude data, detected anomalies, and fault conditions in the long intervals when no ground operator is watching.</p>
+<p>Every discipline that came before that moment — structural margins verified by test, thermal performance verified in the chamber, workmanship confirmed by QA, a configuration record that accurately reflects what was built — is independently necessary. None of it is sufficient if the software directing the spacecraft behaves incorrectly.</p>
+<p>And yet, in forty years of spacecraft I&amp;T, there's one phrase I've heard more than almost any other — sometimes serious, sometimes an offhand joke that reveals a real assumption underneath: <em>"It's just software. We can change it anytime."</em></p>
+<p>It's not entirely wrong. Flight software genuinely can be changed after launch, and the architecture is often deliberately built to allow it. But once a spacecraft separates, it's no longer under direct physical control. A single commanding error meant to fix one problem can create a second, unrecoverable one — with no chance to send a corrected fix afterward. And the replacement code itself isn't a quick patch; it goes through a full, compressed development and verification cycle, validated against models, engineering units, or a FLATSAT, before it's ever committed to a vehicle already in flight.</p>
+<p>The gap between "it's just software" and what actually has to happen is exactly how this attitude can get you into trouble..</p>
+<p>I've written a new article in my ongoing spacecraft I&amp;T series covering what flight software verification and validation actually requires: the layered V&amp;V hierarchy from unit testing through hardware-in-the-loop and on-orbit operations, how fault protection is designed and verified, and — maybe most usefully for anyone on the hardware side of I&amp;T — what a non-software engineer actually needs to understand to work effectively alongside a software team.</p>
+<p><a href="{{P}}articles/spacecraft_iat_article07#top">[Read the full article →]</a></p>
+<p>If your organization is building out its I&amp;T capability and this is a gap you're navigating, I'd be glad to talk. Reach me at <a href="mailto:integrationandtestguru@gmail.com">integrationandtestguru@gmail.com</a>.</p>

@@ -1,0 +1,16 @@
+<!--
+title: "Close Enough" Is a Decision, Not an Accident
+date: 2026-08-03
+date_text: August 3, 2026
+blurb: Test as you fly, fly as you test. Testing exactly as you fly is often impossible, so every deviation is a decision, made consciously or by default.
+image:
+-->
+<p>[IMAGE: figure at top of post]</p>
+<p>Every spacecraft I&amp;T engineer has heard the phrase. Most can recite it without thinking: <em>test as you fly, fly as you test.</em> It sounds almost too simple to be a governing principle — of course you test the way you're going to fly. Who wouldn't?</p>
+<p>The trouble is that testing exactly as you fly is, more often than not, physically impossible. You cannot subject a spacecraft to true microgravity on the ground. You cannot fully replicate the radiation environment, the thermal cycling of an orbit, or the vibration a launch vehicle actually imparts, without some degree of simulation, approximation, or substitution. Ground support equipment exists precisely because some flight interfaces cannot be exercised directly. That's not a failure of discipline — it's a fact of doing engineering on Earth for hardware that's going to operate somewhere else.</p>
+<p>So the principle isn't really "test exactly as you fly." It's something closer to: <em>test as close to flight conditions as you practically can, know precisely where and how far you've deviated, and never let that deviation go unexamined.</em> Every simulator, every ground harness, every abbreviated test run instead of a full one is a decision — made consciously, or made by default when nobody stopped to ask a question.</p>
+<p>That distinction matters more than it sounds like it should. A program that tests with a ground simulator because the flight interface genuinely can't be exercised on Earth, and documents exactly what that simulator does and doesn't reproduce, is following the principle. A program that tests with a ground simulator because building the flight-representative version was expensive, and never quite gets around to characterizing the gap, is not — even if the test itself passes, even if nothing ever goes wrong.</p>
+<p>The difference only shows up when something does go wrong. And by then, it's too late to ask the question you should have asked during test planning.</p>
+<p>I've spent forty years watching programs draw that line in different places, for different reasons, some of them very good reasons. My latest article in the Spacecraft I&amp;T series is built entirely around this one principle — what it actually demands, where it runs into hard physical limits, and what a program has to do to hold the discipline honestly instead of quietly deciding "close enough" and hoping nobody asks.</p>
+<p><a href="{{P}}articles/spacecraft_iat_article06">Read the full article:</a></p>
+<p>If your organization is building out a test program and wants to talk through where your own "close enough" decisions are being made — deliberately or by default — reach out at <a href="mailto:integrationandtestguru@gmail.com">integrationandtestguru@gmail.com</a>.</p>
