@@ -104,3 +104,4 @@ body.gs{margin:0;background:var(--gs-paper);color:var(--gs-ink);font-family:var(
   .gs-prose h2,.gs-prose h3,.gs-prose hr{clear:both}
 }
 .gs-prose::after{content:"";display:block;clear:both}
+.gs-about-img{display:block;width:100%;max-width:300px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;margin:0 0 24px}
