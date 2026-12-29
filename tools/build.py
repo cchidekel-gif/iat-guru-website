@@ -140,7 +140,7 @@ def build_blog():
     for m in posts:
         out = f"blog/f/{m['slug']}.html"
         img = (f'<img src="{{{{P}}}}images/blog/{m["image"]}" alt="{html.escape(m.get("image_alt", ""))}">'
-               if m.get("image") else "")
+               if m.get("image") and "images/blog/" not in m["body"] else "")
         body = (f'<article class="gs-section"><div class="gs-narrow gs-prose">'
                 f'<p class="gs-eyebrow">{m["date_text"]}</p><h1>{html.escape(m["title"], quote=False)}</h1>{img}{m["body"]}'
                 f'<p><a href="{{{{P}}}}blog">&larr; All blog posts</a></p></div></article>')

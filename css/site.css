@@ -93,3 +93,14 @@ body.gs{margin:0;background:var(--gs-paper);color:var(--gs-ink);font-family:var(
 .gs-cookie .gs-row button{font:inherit;padding:8px 14px;border-radius:4px;cursor:pointer;border:1px solid var(--gs-ink);background:#fff}
 .gs-cookie .gs-row button.gs-accept{background:var(--gs-rust);color:#fff;border-color:var(--gs-rust)}
 @media (max-width:640px){.gs-hero h1{font-size:38px}.gs-head h2{font-size:30px}.gs-header .gs-links{gap:14px}}
+/* blog figures */
+.gs-prose .gs-fig{margin:8px 0 20px}
+.gs-prose .gs-fig img{display:block;width:100%;margin:0;border-radius:4px}
+.gs-prose .gs-fig figcaption{font-size:.85rem;color:var(--gs-muted,#6b665d);margin-top:6px}
+.gs-prose .gs-fig a{display:block}
+@media (min-width:720px){
+  .gs-prose .gs-fig-left{float:left;width:46%;margin:6px 24px 12px 0}
+  .gs-prose .gs-fig-right{float:right;width:46%;margin:6px 0 12px 24px}
+  .gs-prose h2,.gs-prose h3,.gs-prose hr{clear:both}
+}
+.gs-prose::after{content:"";display:block;clear:both}
