@@ -473,6 +473,58 @@
       'target="_top" style="color:inherit;text-decoration:underline">' +
       "How this series was written</a>.";
     container.appendChild(note);
+    var aboutLink = note.querySelector("a");
+    if (aboutLink && window.HTMLDialogElement) {
+      aboutLink.setAttribute("aria-haspopup", "dialog");
+      aboutLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        showSeriesStatement(aboutLink);
+      });
+    }
+  }
+
+  /* ----------------------------------------------------------
+     "How this series was written" pop-up. The text lives on the
+     education page only; this fetches it so there is one copy.
+     If anything fails, the link simply opens that page.
+     ---------------------------------------------------------- */
+  var statementDialog = null;
+
+  function showSeriesStatement(link) {
+    if (statementDialog) { statementDialog.showModal(); return; }
+    fetch(link.getAttribute("href").split("#")[0])
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (htmlText) {
+        var doc = new DOMParser().parseFromString(htmlText, "text/html");
+        var h = doc.getElementById("how-this-series-was-written");
+        if (!h) throw new Error("section missing");
+        var d = document.createElement("dialog");
+        d.className = "gs-dialog";
+        d.setAttribute("aria-labelledby", "gs-dialog-title");
+        var close = document.createElement("button");
+        close.type = "button";
+        close.className = "gs-dialog-close";
+        close.setAttribute("aria-label", "Close");
+        close.textContent = "\u00d7";
+        close.addEventListener("click", function () { d.close(); });
+        var title = document.createElement("h2");
+        title.id = "gs-dialog-title";
+        title.textContent = h.textContent;
+        d.appendChild(close);
+        d.appendChild(title);
+        for (var el = h.nextElementSibling; el && el.tagName === "P"; el = el.nextElementSibling) {
+          var para = document.createElement("p");
+          para.textContent = el.textContent;
+          d.appendChild(para);
+        }
+        d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+        d.addEventListener("close", function () { link.focus(); });
+        document.body.appendChild(d);
+        statementDialog = d;
+        d.showModal();
+        close.focus();
+      })
+      .catch(function () { window.location.href = link.href; });
   }
 
   /* ----------------------------------------------------------

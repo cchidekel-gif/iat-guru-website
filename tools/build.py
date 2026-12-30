@@ -133,6 +133,7 @@ def read_src(path):
 
 
 import hashlib as _h
+NAV_V = _h.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'articles', 'series-nav.js'), 'rb').read()).hexdigest()[:8]
 ASSET_V = _h.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'css', 'site.css'), 'rb').read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'js', 'site.js'), 'rb').read()).hexdigest()[:8]
 
 OLD_BLOG_SLUGS = {
@@ -211,6 +212,7 @@ def build_articles():
         out = "articles/" + name
         p = prefix(out)
         body = ARTICLE_NAV.sub("", body)
+        body = body.replace('src="series-nav.js"', f'src="series-nav.js?v={NAV_V}"')
         # the fragment loads its own fonts and stylesheet; the wrapper supplies the page around it
         doc = (f'<!doctype html>\n<html lang="en">{head(p, meta.get("title", "I&T education series"), meta.get("description", ""), out)}'
                f'<body class="gs gs-article">{header(p, "education")}<main id="top-anchor">{body}</main>{footer(p)}</body></html>\n')
