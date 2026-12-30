@@ -91,7 +91,27 @@ def page(out, title, desc, body, current=None, extra_head=""):
     write(out, doc)
 
 
+# Links to other sites open in a new tab (Chuck's standing rule, Dec 30 2026).
+# Applied to every page the build writes, so new pages follow it automatically.
+OWN_HOSTS = ("integrationandtest.guru", "cchidekel-gif.github.io")
+EXT_LINK = re.compile(r'<a\b([^>]*?)\bhref="(https?://[^"]+)"([^>]*)>', re.I)
+
+
+def external_links_new_tab(text):
+    def fix(m):
+        tag = m.group(0)
+        host = re.sub(r"^https?://", "", m.group(2), flags=re.I).split("/")[0].split(":")[0].lower()
+        if any(host == h or host.endswith("." + h) for h in OWN_HOSTS):
+            return tag
+        tag = re.sub(r'\s+target="[^"]*"', "", tag)
+        tag = re.sub(r'\s+rel="[^"]*"', "", tag)
+        return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
+    return EXT_LINK.sub(fix, text)
+
+
 def write(out, text):
+    if out.endswith(".html"):
+        text = external_links_new_tab(text)
     path = os.path.join(ROOT, out)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
