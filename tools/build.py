@@ -63,6 +63,7 @@ def footer(p):
             '<nav aria-label="Footer">'
             '<a href="https://www.linkedin.com/in/charles-chidekel-024514">LinkedIn</a>'
             '<a href="https://www.x.com/IandTGuru">X</a>'
+            '<a href="https://bsky.app/profile/iantguru.bsky.social">Bluesky</a>'
             f'<a href="{p}contact">Contact</a><a href="{p}privacy-policy">Privacy</a>'
             f'<a href="{p}terms-and-conditions">Terms</a></nav></div></footer>'
             '<div class="gs-cookie" id="gs-cookie" role="dialog" aria-label="Cookies">'
