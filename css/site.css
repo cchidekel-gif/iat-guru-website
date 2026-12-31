@@ -114,3 +114,4 @@ body.gs{margin:0;background:var(--gs-paper);color:var(--gs-ink);font-family:var(
 .gs-dialog-close{position:absolute;top:10px;right:12px;border:none;background:none;font-size:28px;line-height:1;cursor:pointer;color:inherit;padding:4px 8px}
 .gs-dialog-close:focus-visible{outline:2px solid #9A3D1E;outline-offset:2px}
 @media (max-width:520px){.gs-dialog{padding:22px 18px 14px}.gs-dialog h2{font-size:1.25rem}}
+.gs-hero-logo{width:340px;max-width:100%;height:auto;display:block}
