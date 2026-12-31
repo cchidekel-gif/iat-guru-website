@@ -105,7 +105,8 @@ body.gs{margin:0;background:var(--gs-paper);color:var(--gs-ink);font-family:var(
 }
 .gs-prose::after{content:"";display:block;clear:both}
 .gs-about-img{display:block;width:100%;max-width:300px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;margin:0 0 24px}
-/* "How this series was written" pop-up on article pages */
+/* "How this series was written" pop-up on article pages (centered explicitly: article CSS resets dialog margins) */
+.gs-dialog[open]{position:fixed;inset:0;margin:auto;height:fit-content;box-sizing:border-box}
 .gs-dialog{max-width:min(640px,calc(100vw - 32px));width:100%;border:none;border-radius:8px;padding:28px 28px 20px;background:#FBF8F2;color:#1E1B16;box-shadow:0 12px 40px rgba(0,0,0,.25);font-family:var(--gs-body,Georgia,serif);line-height:1.6;max-height:calc(100vh - 48px);overflow:auto}
 .gs-dialog::backdrop{background:rgba(20,18,14,.55)}
 .gs-dialog h2{font-family:var(--gs-display,Georgia,serif);font-size:1.5rem;margin:0 32px 14px 0;line-height:1.25}
