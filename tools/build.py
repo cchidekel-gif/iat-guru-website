@@ -79,6 +79,8 @@ def head(p, title, desc, out, extra=""):
     return (f'<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">'
             f'<link rel="canonical" href="{canon}">{ga}{FONTS}'
+            f'<link rel="icon" href="{p}favicon.ico" sizes="any"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">'
+            f'<link rel="apple-touch-icon" href="{p}apple-touch-icon.png">'
             f'<link rel="stylesheet" href="{p}css/site.css?v={ASSET_V}">{extra}'
             f'<script src="{p}js/site.js?v={ASSET_V}" defer></script></head>')
 
