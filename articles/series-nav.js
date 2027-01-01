@@ -198,14 +198,6 @@
     var currentArticle = articles.find(isCurrent);
     var currentSeriesNum = currentArticle ? currentArticle.seriesNum : "";
 
-    // Header line
-    var header = document.createElement("div");
-    header.className = "sn-top-header";
-    header.textContent = "Spacecraft Engineering Series \u00B7 Integration & Test";
-    if (currentArticle) {
-      header.textContent += " Article " + currentSeriesNum + " of " + publishedCount;
-    }
-    container.appendChild(header);
 
     // Breadcrumb dots
     var nav = document.createElement("nav");
@@ -368,7 +360,7 @@
 
     var label = document.createElement("div");
     label.className = "sn-next-label";
-    label.textContent = "Next Article \u00B7 Article " + next.seriesNum + " of " + publishedCount;
+    label.textContent = "Next Article \u00B7 " + (next.seriesNum === "Intro" ? "Introduction" : "Article " + next.seriesNum);
 
     var link = document.createElement("a");
     link.href = next.url + "#top";
@@ -410,8 +402,8 @@
 
     var text1 = document.createElement("div");
     text1.className = "footer-text";
-    text1.innerHTML = "Spacecraft Integration &amp; Test<br>Article " +
-      currentArticle.seriesNum + " of " + publishedCount;
+    text1.innerHTML = "Spacecraft Integration &amp; Test<br>" +
+      (currentArticle.seriesNum === "Intro" ? "Introduction" : "Article " + currentArticle.seriesNum);
 
     col1.appendChild(label1);
     col1.appendChild(text1);
